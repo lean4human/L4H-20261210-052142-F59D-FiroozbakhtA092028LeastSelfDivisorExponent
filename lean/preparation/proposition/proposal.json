@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each natural number $n>2$, let $a(n)$",
+      "id": "index-domain",
+      "lean_fragment": "∀ n : ℕ, 2 < n →\n    sInf {m : ℕ | 1 < m ∧ m ∣ n ^ m - 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $a(n)$ be the least natural number $m>1$ such that $m\\mid(n^m-1)$.",
+      "id": "least-divisor-exponent",
+      "lean_fragment": "sInf {m : ℕ | 1 < m ∧ m ∣ n ^ m - 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $a(n)$ equal to the least prime factor of $n-1$ for every such $n$?",
+      "id": "least-prime-factor-equality",
+      "lean_fragment": "sInf {m : ℕ | 1 < m ∧ m ∣ n ^ m - 1} = Nat.minFac (n - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0276e21dc8473edec0c0d7b1be98c32f51647966",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the equality for every natural index above two. It uses the infimum of the nonempty set of qualifying exponents and the least prime factor of the index minus one.",
+      "credit": "Farideh Firoozbakht is credited for OEIS A092028, where revision 16 records Conjecture 2. The pinned TrureTuring declaration supplies the subsequent formal proof.",
+      "motivation": "The OEIS definition searches for the first exponent that divides the power minus one. Conjecture 2 asks whether the prime factors of the index minus one determine that exponent exactly.",
+      "statement": "For each natural number $n>2$, let $a(n)$ be the least natural number $m>1$ such that $m\\mid(n^m-1)$. Is $a(n)$ equal to the least prime factor of $n-1$ for every such $n$?",
+      "title": "Firoozbakht’s OEIS A092028 Conjecture 2 on the least self-divisor exponent"
+    },
+    "zh": {
+      "contribution": "Lean 目标对每个大于二的自然数下标断言该等式，用满足整除条件的非空自然数集合的下确界表示最小指数。",
+      "credit": "OEIS A092028 的作者为 Farideh Firoozbakht，第 16 版在评论中列出猜想 2。后续形式化证明引用 TrureTuring 的固定声明。",
+      "motivation": "OEIS 数列取能整除相应幂减一的最小指数。猜想 2 问这个指数能否由下标减一的最小素因子精确确定。",
+      "statement": "对每个大于 $2$ 的自然数 $n$，令 $a(n)$ 为满足 $m\\mid(n^m-1)$ 的最小自然数 $m>1$。对所有这样的 $n$，$a(n)$ 是否等于 $n-1$ 的最小素因子？",
+      "title": "Firoozbakht 关于 OEIS A092028 最小整除指数的猜想 2"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-052142-F59D-FiroozbakhtA092028LeastSelfDivisorExponent",
+  "review_scope": {
+    "boundary_cases": "The index starts at 3 and the candidate exponent starts at 2. Natural subtraction agrees with ordinary subtraction for both n − 1 and n to the mth power minus one on this domain.",
+    "correspondence": {
+      "conclusion": "For each qualifying n the least admissible m equals the least prime factor of n − 1, exactly the positive proposition posed in Conjecture 2.",
+      "correspondence": "The frozen README expresses the minimum in prose, and the frozen Lean file represents it by the natural-number infimum. The first sentence of %C supplies a candidate at every included index.",
+      "definitions": "The candidate set consists of natural numbers greater than one that divide n to their own power minus one. The left-hand side takes their least value and the right-hand side uses Nat.minFac.",
+      "hypotheses": "The index n is a natural number with 2 < n. The restrictions 1 < m and m dividing the power minus one belong to the candidate set.",
+      "reviewer": "site-review-R9QFvFO651G5wS05uePMkqp00kG5TAehYJ603y55hfc",
+      "scope": "The claim covers all natural indices from three onward. The adjacent primality conjecture follows by taking the least prime factor at each index.",
+      "source_statement": "OEIS A092028 revision 16 gives the sequence definition in %N, lists the conjectured equality in %C, and sets the starting index in %O."
+    },
+    "dependencies": "The frozen proposition imports Mathlib. The independently cited TrureTuring declaration matches after unfolding its sequence definition and is used in the proposed proof.",
+    "domains": "Both the index n and the candidate exponent m are natural numbers, as are the values of the sequence and Nat.minFac.",
+    "nonvacuity": "For every natural n>2, a prime factor p of n − 1 satisfies p>1 and n congruent to one modulo p. It follows that p divides n to the pth power minus one.",
+    "preparer": "site-publication-0276e21dc8473edec0c0d7b1be98c32f51647966",
+    "reviewer": "site-review-R9QFvFO651G5wS05uePMkqp00kG5TAehYJ603y55hfc",
+    "source_sha256": "b19c509052c447c56de358b3b48cf37bdc236bd77ee454690426ae6f83d0ce8f",
+    "target_digest": "acef16546d0a6c7517e6d810ee9413d9b758ae96c677e147e423be1283ae2270"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Farideh Firoozbakht"
+    ],
+    "locator": "OEIS A092028, internal-format revision 16. Comments (%C), “Conjecture 2: a(n) is the smallest prime factor of n-1 or for n>2, A092028(n) = A020639(n-1).” The least-value definition is in %N and the offset is in %O.",
+    "path": "README.md",
+    "prior_credit": "Farideh Firoozbakht posed Conjecture 2 in OEIS A092028. TrureTuring’s fixed theorem proves the equality for every natural number n > 2.",
+    "revision": "0276e21dc8473edec0c0d7b1be98c32f51647966",
+    "sha256": "b19c509052c447c56de358b3b48cf37bdc236bd77ee454690426ae6f83d0ce8f"
+  },
+  "source_digest": "b19c509052c447c56de358b3b48cf37bdc236bd77ee454690426ae6f83d0ce8f",
+  "sources": {
+    "README.md": {
+      "sha256": "b19c509052c447c56de358b3b48cf37bdc236bd77ee454690426ae6f83d0ce8f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 < n →\n    sInf {m : ℕ | 1 < m ∧ m ∣ n ^ m - 1} = Nat.minFac (n - 1)\n",
+    "state": "preparing",
+    "target_digest": "acef16546d0a6c7517e6d810ee9413d9b758ae96c677e147e423be1283ae2270"
+  },
+  "target_id": "proposition"
+}
