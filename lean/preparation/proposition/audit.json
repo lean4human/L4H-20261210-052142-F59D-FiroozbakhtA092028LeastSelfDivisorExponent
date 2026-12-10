@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The excluded natural indices are 0, 1, and 2. The first included index is 3, where n − 1 = 2 and the least admissible exponent is 2.",
+      "clause": "index-domain",
+      "conclusion": "At every index in the guarded domain the proposition asserts the equality of the least admissible exponent and the least prime factor of n − 1.",
+      "definitions": "The variable n is the index of OEIS A092028 and is also the base in the defining power. Lean uses that same natural number for both roles.",
+      "dependencies": "The scope follows from the natural-number order, OEIS field %O, and the explicit range in %C. The frozen Lean file imports Mathlib for its natural-number operations.",
+      "hypotheses": "The OEIS offset 3,1 and the explicit n>2 in Conjecture 2 agree with the strict Lean guard 2 < n. No assumptions on parity or primality of n enter the guard.",
+      "nonvacuity": "The domain contains 3. At every permitted index n − 1 is at least 2 and has a prime factor that supplies a member of the exponent set.",
+      "quantifiers": "The README says “for each natural number” and “for every such n.” The Lean binder ranges over all natural numbers and its guard selects exactly the relevant indices.",
+      "scope_and_credit": "The range belongs to the OEIS entry credited to Farideh Firoozbakht. The subsequent TrureTuring theorem retains the same range in its fixed declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition 1 < m excludes both 0 and 1 and allows 2. In the defining expression the exponent applies to n, and the subtraction of one comes after exponentiation.",
+      "clause": "least-divisor-exponent",
+      "conclusion": "The natural-number infimum denotes the least element of the nonempty candidate set. This supplies exactly the left-hand value used in the equation.",
+      "definitions": "The OEIS condition that m divides n to the mth power minus one matches m ∣ n ^ m - 1. The same m is the divisor and the exponent.",
+      "dependencies": "The correspondence uses OEIS %N for the defining predicate, the first sentence of %C for existence, and the least-element property of the natural-number infimum.",
+      "hypotheses": "The set comprehension requires 1 < m and divisibility simultaneously. The outer hypothesis 2 < n gives n ^ m ≥ 1, so natural subtraction represents the intended subtraction.",
+      "nonvacuity": "For a prime factor p of n − 1, n is congruent to 1 modulo p, hence so is n to the pth power. Thus p exceeds one and belongs to the defining set.",
+      "quantifiers": "For each permitted index the infimum ranges over the set of all natural m satisfying both predicates. The minimum is taken across all such candidates.",
+      "scope_and_credit": "The definition comes from Firoozbakht’s OEIS entry. The TrureTuring definition a at lines 18–19 gives the same set and infimum for citation of the proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range gives n − 1 ≥ 2, so the right-hand expression is a prime factor with positive value greater than one. At n=3 this factor is 2.",
+      "clause": "least-prime-factor-equality",
+      "conclusion": "The proposition asserts the positive direction of the question as an equality. It fixes the exact value, which entails the lower bound on every candidate and attainment of that value.",
+      "definitions": "Nat.minFac applied to n − 1 denotes its least prime factor on this domain. OEIS %C names that factor and states the same equality using A020639(n−1).",
+      "dependencies": "The correspondence uses the equality quoted in %C and the Mathlib notion Nat.minFac. The fixed TrureTuring theorem supplies the proof under the same definitions and guard.",
+      "hypotheses": "The only restriction on the input index is 2 < n. The candidate restrictions define the left-hand value and introduce no extra premise for the equality.",
+      "nonvacuity": "Each index has at least one admissible exponent by the prime-factor witness in %C. In particular the infimum cannot take an empty-set value at any included index.",
+      "quantifiers": "The phrase “for every such n” requires the equality uniformly over n>2. The guarded universal Lean statement asserts it at every such n.",
+      "scope_and_credit": "The OEIS entry gives the upper bound and asks for the full equality as Conjecture 2. TrureTuring’s theorem proves the full equality, which also yields the primality asserted in Conjecture 1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ed9f7bf1dcc6f2fce15a261f7cd53ddba3a97ce0a36fb4c3f88d3f74aff0a1bb",
+  "repository": "lean4human/L4H-20261210-052142-F59D-FiroozbakhtA092028LeastSelfDivisorExponent",
+  "reviewer_operation": "site-review-R9QFvFO651G5wS05uePMkqp00kG5TAehYJ603y55hfc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full internal entry was checked. Its name field %N specifies the minimum and its candidate predicate, %O specifies the starting index, and %C states the all-index equality as Conjecture 2 and gives the prime-factor witness. The frozen README preserves each component and the Lean target combines them in one guarded equality. The neighboring Conjecture 1 is a consequence of that equality since n − 1 is at least two. The table, example and code document the sequence, and the cross-references in %Y point to other entries.",
+  "source_digest": "b19c509052c447c56de358b3b48cf37bdc236bd77ee454690426ae6f83d0ce8f",
+  "target_id": "proposition"
+}
